@@ -1,0 +1,47 @@
+{{- $projects := where .Site.RegularPages "Section" "projects" -}}
+<aside class="rail">
+  <nav aria-label="Site">
+    <ul class="nav">
+      <li><a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ .Site.Title }}</a></li>
+      {{- if and $projects (not .IsHome) }}
+      <li><a href="{{ "projects/" | relURL }}"{{ if eq .Section "projects" }} aria-current="{{ if .IsPage }}true{{ else }}page{{ end }}"{{ end }}>Projects</a></li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- if .IsHome }}
+  <nav aria-label="On this page">
+    <ul class="toc">
+      <li><a href="#about">About</a></li>
+      {{- if $projects }}
+      <li><a href="#projects">Projects</a></li>
+      {{- end }}
+      {{- if .Site.Data.press }}
+      <li>
+        <a href="#press">Writing &amp; press</a>
+        <ul class="toc-children">
+          {{- range partial "press-years.html" . }}
+          <li><a href="#press-{{ . }}">{{ . }}</a></li>
+          {{- end }}
+        </ul>
+      </li>
+      {{- end }}
+    </ul>
+  </nav>
+  {{- else if .IsPage }}
+  {{- with .Fragments.Headings }}
+  <nav aria-label="On this page">
+    <ul class="toc">
+      {{- range . }}
+      {{- if .ID }}
+      <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+      {{- else }}
+      {{- range .Headings }}
+      <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </ul>
+  </nav>
+  {{- end }}
+  {{- end }}
+</aside>
