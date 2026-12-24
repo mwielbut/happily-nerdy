@@ -1,0 +1,6 @@
+{{- /* Returns the distinct years in data/press.yaml, newest first. */ -}}
+{{- $years := slice -}}
+{{- range sort (site.Data.press | default slice) "date" "desc" -}}
+  {{- $years = $years | append (substr .date 0 4) -}}
+{{- end -}}
+{{- return (uniq $years) -}}

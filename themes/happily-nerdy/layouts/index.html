@@ -1,23 +1,36 @@
 {{ define "main" }}
-{{- $publishedProjects := where .Site.RegularPages "Section" "projects" }}
-{{- if $publishedProjects }}
-<section class="section">
-  <h2 class="section-title">Projects, interests, and explorations</h2>
+{{- with where .Site.RegularPages "Section" "projects" }}
+<section class="section" id="projects">
+  <div class="section-head">
+    <h2>Projects, interests, and explorations</h2>
+    <span class="section-count" aria-hidden="true">{{ len . }}</span>
+  </div>
   <div class="project-list">
-    {{- range $publishedProjects }}
+    {{- range . }}
     {{- partial "project-item.html" . }}
     {{- end }}
   </div>
 </section>
 {{- end }}
-{{- with site.Data.press }}
-<section class="section">
-  <h2 class="section-title">Writing &amp; press</h2>
-  <div class="press-list">
-    {{- range sort . "date" "desc" }}
-    {{- partial "press-item.html" . }}
-    {{- end }}
+{{- with .Site.Data.press }}
+{{- $press := sort . "date" "desc" }}
+<section class="section" id="press">
+  <div class="section-head">
+    <h2>Writing &amp; press</h2>
+    <span class="section-count" aria-hidden="true">{{ len . }}</span>
   </div>
+  {{- range $year := partial "press-years.html" $ }}
+  <div class="press-year" id="press-{{ $year }}">
+    <h3>{{ $year }}</h3>
+    <div class="press-list">
+      {{- range $press }}
+      {{- if eq (substr .date 0 4) $year }}
+      {{- partial "press-item.html" . }}
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
 </section>
 {{- end }}
 {{ end }}
