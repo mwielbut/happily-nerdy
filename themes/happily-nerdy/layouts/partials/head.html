@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.bio | truncate 160 }}{{ end }}">
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ replace .Site.Params.bio "<br>" " " | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}{{ end }}">
 
 <!-- Favicons -->
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
