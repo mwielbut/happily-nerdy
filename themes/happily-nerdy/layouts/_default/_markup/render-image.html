@@ -1,0 +1,13 @@
+{{- $src := .Destination | safeURL -}}
+{{- $w := 0 }}{{ $h := 0 -}}
+{{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ $w = .Width }}{{ $h = .Height }}{{ end -}}
+{{- if .IsBlock -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ .PlainText }}"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}>
+  {{- with .Title }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- end -}}

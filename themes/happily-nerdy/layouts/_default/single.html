@@ -4,12 +4,21 @@
     <h1 class="post-title">{{ .Title }}</h1>
     <p class="post-meta">
       {{- with .Params.category }}{{ . }} · {{ end -}}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{- with .Params.years }}{{ . }}{{ else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ end }}
     </p>
   </header>
   <div class="post-content">
     {{ .Content }}
   </div>
+  {{- with .Params.facts }}
+  <dl class="facts">
+    {{- range $label := slice "Role" "With" "Stack" "Status" }}
+    {{- with index $.Params.facts (lower $label) }}
+    <div><dt>{{ $label }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- end }}
+  </dl>
+  {{- end }}
   <nav class="post-nav">
     <a href="{{ "/" | relURL }}">← Back to home</a>
   </nav>

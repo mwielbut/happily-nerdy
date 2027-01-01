@@ -23,3 +23,6 @@ disableKinds = ['taxonomy', 'term']
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+    [markup.goldmark.parser]
+      # Lets an image on its own line render as a <figure>
+      wrapStandAloneImageWithinParagraph = false
