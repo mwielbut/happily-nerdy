@@ -422,6 +422,21 @@ strong {
     border-radius: 6px;
 }
 
+.post-content figure {
+    margin: 24px 0;
+}
+
+.post-content figure img {
+    display: block;
+}
+
+.post-content figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 20px;
+}
+
 .post-content code {
     padding: 1px 5px;
     border-radius: 4px;
@@ -439,6 +454,26 @@ strong {
 .post-content pre code {
     padding: 0;
     background: none;
+}
+
+/* Project facts */
+.facts {
+    margin: 36px 0 0;
+}
+
+.facts div {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    padding: 9px 0;
+    border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+    color: var(--muted);
+}
+
+.facts dd {
+    margin: 0;
 }
 
 .post-nav {
