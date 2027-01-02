@@ -1,0 +1,10 @@
+<svg class="diagram" viewBox="0 0 420 268" role="img" aria-labelledby="graph-title" xmlns="http://www.w3.org/2000/svg">
+<title id="graph-title">A search for neck ties finds a tie shop directly, an accessories shop and a suit store one step away, and a menswear shop two steps away.</title>
+<g class="d-head"><text x="0" y="12">Business</text><text x="230" y="12" text-anchor="middle">Concept</text><text x="420" y="12" text-anchor="end">Distance</text></g>
+<g class="d-line"><path d="M120 48H168M120 112H160M120 176H180M120 240H194"/><path d="M230 64V96M230 128V160"/><path class="d-dash" d="M230 192V224"/></g>
+<g class="d-note"><text x="240" y="84">contains</text><text x="240" y="148">contains</text><text x="240" y="212">related to</text></g>
+<g class="d-place"><text x="0" y="52">Menswear shop</text><text x="0" y="116">Accessories shop</text><text x="0" y="180">Tie shop</text><text x="0" y="244">Suit store</text></g>
+<g class="d-concept"><rect x="168" y="32" width="124" height="32" rx="6"/><rect x="160" y="96" width="140" height="32" rx="6"/><rect class="d-hit" x="180" y="160" width="100" height="32" rx="6"/><rect x="194" y="224" width="72" height="32" rx="6"/></g>
+<g class="d-label" text-anchor="middle"><text x="230" y="52">Menswear</text><text x="230" y="116">Men’s accessories</text><text class="d-hit-text" x="230" y="180">Neck ties</text><text x="230" y="244">Suits</text></g>
+<g class="d-place" text-anchor="end"><text x="420" y="52">2 steps</text><text x="420" y="116">1 step</text><text x="420" y="180">Direct</text><text x="420" y="244">1 step</text></g>
+</svg>

@@ -1,0 +1,8 @@
+{{- /* Inlines an SVG from the page's folder so it follows the light and dark theme. */ -}}
+{{- $src := .Get "src" -}}
+<figure>
+  {{ with .Page.Resources.Get $src }}{{ .Content | safeHTML }}{{ else }}{{ errorf "diagram: %q not found in %s" $src .Page.File.Path }}{{ end }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>

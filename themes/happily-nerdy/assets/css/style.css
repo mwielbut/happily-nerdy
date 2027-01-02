@@ -437,6 +437,62 @@ strong {
     line-height: 20px;
 }
 
+/* Side-by-side images */
+.gallery > div > p {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.gallery img {
+    display: block;
+    border: 1px solid var(--rule);
+}
+
+/* Diagrams */
+.diagram {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    font-size: 13px;
+    fill: var(--ink);
+}
+
+.diagram .d-head,
+.diagram .d-note {
+    fill: var(--muted);
+}
+
+.diagram .d-note {
+    font-size: 11px;
+}
+
+.diagram .d-line {
+    fill: none;
+    stroke: var(--faint);
+}
+
+.diagram .d-dash {
+    stroke-dasharray: 3 3;
+}
+
+.diagram .d-concept rect {
+    fill: var(--well);
+    stroke: var(--rule);
+}
+
+.diagram .d-concept .d-hit {
+    fill: #FBDD6B;
+    stroke: none;
+}
+
+.diagram .d-hit-text {
+    fill: #171717;
+    font-weight: 550;
+}
+
 .post-content code {
     padding: 1px 5px;
     border-radius: 4px;
