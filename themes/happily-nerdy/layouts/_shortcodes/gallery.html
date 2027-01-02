@@ -1,5 +1,5 @@
 {{- /* Lays out the Markdown images inside it side by side, under one caption. */ -}}
-<figure class="gallery">
+<figure class="gallery{{ with .Get "class" }} {{ . }}{{ end }}">
   <div>{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
   {{- with .Get "caption" }}
   <figcaption>{{ . }}</figcaption>

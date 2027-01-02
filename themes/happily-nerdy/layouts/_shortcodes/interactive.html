@@ -1,0 +1,7 @@
+{{- /* Embeds an interactive figure from static/figures. The figure sets its own height (see shell.js). */ -}}
+<figure class="interactive{{ with .Get "class" }} {{ . }}{{ end }}">
+  <iframe src="{{ printf "/figures/%s" (.Get "src") | relURL }}" title="{{ .Get "title" }}" height="{{ .Get "height" | default "500" }}"{{ if ne (.Get "eager") "true" }} loading="lazy"{{ end }}></iframe>
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
