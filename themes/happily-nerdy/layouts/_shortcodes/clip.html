@@ -1,0 +1,19 @@
+{{- /* A short silent video from the page's folder. Plays in view, unless the reader prefers less motion. */ -}}
+{{- $src := .Get "src" -}}
+<figure>
+  {{ with .Page.Resources.Get $src }}<video class="clip" src="{{ .RelPermalink }}" width="{{ $.Get "width" }}" height="{{ $.Get "height" }}" aria-label="{{ $.Get "alt" }}" muted loop playsinline controls preload="metadata"></video>{{ else }}{{ errorf "clip: %q not found in %s" $src .Page.File.Path }}{{ end }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- if not (.Page.Store.Get "clip-script") }}{{ .Page.Store.Set "clip-script" true }}
+<script>
+  addEventListener('DOMContentLoaded', function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) e.target.play().catch(function () {}); else e.target.pause(); });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.clip').forEach(function (v) { seen.observe(v); });
+  });
+</script>
+{{- end }}

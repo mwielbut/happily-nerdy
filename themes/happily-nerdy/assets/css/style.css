@@ -450,6 +450,59 @@ strong {
     border: 1px solid var(--rule);
 }
 
+.gallery.two > div > p {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Interactive figures and clips */
+.interactive iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    color-scheme: normal;
+}
+
+/* A wide figure also uses the empty right margin */
+@media (min-width: 1120px) {
+    .interactive.wide {
+        width: calc(100% + var(--gap) + var(--rail));
+    }
+}
+
+.clip {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    background: var(--well);
+}
+
+/* Parts list */
+.parts {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.parts td {
+    padding: 7px 0;
+    border-top: 1px solid var(--rule);
+    vertical-align: top;
+}
+
+.parts td:first-child {
+    width: 52px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.parts td:last-child {
+    color: var(--muted);
+    text-align: right;
+}
+
 /* Diagrams */
 .diagram {
     display: block;
